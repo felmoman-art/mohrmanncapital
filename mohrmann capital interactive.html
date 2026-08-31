@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohrmann Capital</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:#03070b;color:#f4f0e7;font-family:Arial,sans-serif;line-height:1.6}
+:root{--gold:#c8a45d;--light:#e0c37b;--navy:#07131e;--navy2:#091723;--muted:#89949d}
+.container{width:min(1150px,calc(100% - 40px));margin:auto}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:clamp(55px,8vw,115px);letter-spacing:-5px;margin:20px 0 30px}h2{font-size:clamp(42px,5vw,70px);letter-spacing:-2px}.gold{color:var(--light)}.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--light);font-weight:bold}
+nav{position:absolute;top:0;width:100%;padding:28px 0;z-index:5}.nav{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:14px}.mark{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;font-family:Georgia,serif;color:var(--light)}.brand span{font-size:11px;letter-spacing:3px;text-transform:uppercase}.links{display:flex;gap:32px;color:#aeb6bc;font-size:12px}
+.hero{min-height:100vh;padding-top:130px;padding-bottom:60px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 48%,rgba(200,164,93,.13),transparent 28%),linear-gradient(120deg,#02070b,#07131e 60%,#03080d)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(200,164,93,.1);border-radius:50%;right:-260px;top:50%;will-change:transform}
+.hero:before{width:720px;height:720px;transform:translateY(calc(-50% + var(--pY, 0px)))}
+.hero:after{width:510px;height:510px;right:-155px;border-color:rgba(200,164,93,.06);transform:translateY(calc(-50% + var(--pY2, 0px)))}
+.hero-content{position:relative;z-index:2;max-width:850px;transform:translateY(calc(var(--pY, 0px) * -0.4))}
+.hero p{max-width:650px;color:#aab4bb;font-size:17px;margin-bottom:42px}.btn{display:inline-block;background:var(--gold);color:#050b11;padding:17px 30px;text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:bold;border:0;cursor:pointer;font-family:Arial,sans-serif;text-decoration:none;outline:none}
+body.user-tabbing .btn:focus{outline:2px solid var(--light);outline-offset:3px}.meta{display:flex;gap:50px;margin-top:70px}.meta div{border-left:1px solid rgba(200,164,93,.2);padding-left:18px}.value{font:22px Georgia,serif}.label{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+section{padding:125px 0}.dark{background:var(--navy2)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}.stat{font:clamp(100px,13vw,180px) Georgia,serif;color:var(--light);line-height:.8;letter-spacing:-10px}.small{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:30px}.note{font-size:11px;color:#5e6972;margin-top:35px;max-width:500px}.copy{color:var(--muted);font-size:15px}.copy h3{color:#f4f0e7;font-size:27px}
+.donut-wrap{width:min(320px,78vw);aspect-ratio:1;margin:auto;position:relative}
+.donut-svg{width:100%;height:100%;display:block;overflow:visible}
+.segment{cursor:pointer;transition:transform .45s cubic-bezier(.16,1,.3,1),filter .3s;outline:none}
+.segment:hover{filter:brightness(1.12)}
+body.user-tabbing .segment:focus{filter:brightness(1.2) drop-shadow(0 0 5px rgba(224,195,123,.85))}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58%;aspect-ratio:1;background:#03070b;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;pointer-events:none;padding:6px}
+.donut-center .val{font:clamp(20px,4vw,28px) Georgia,serif;color:var(--light);line-height:1}
+.donut-center .lbl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);line-height:1.5;max-width:90%}
+.alloc{border-bottom:1px solid #ffffff12;padding:20px 4px;display:flex;justify-content:space-between;cursor:pointer;transition:background .25s,padding-left .25s;border-radius:2px;outline:none}.alloc:first-child{border-top:1px solid #ffffff12}.alloc b{font:22px Georgia,serif;color:var(--gold);transition:color .25s}.alloc:hover{background:#ffffff06}.alloc.active{background:rgba(224,195,123,.08);padding-left:16px}.alloc.active span{color:#f4f0e7}.alloc.active b{color:var(--light)}body.user-tabbing .alloc:focus{outline:2px solid var(--light);outline-offset:-2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(200,164,93,.18)}.card{background:var(--navy2);padding:45px;min-height:230px}.card small{color:var(--gold);letter-spacing:3px}.card p{color:var(--muted);font-size:13px}
+.fees{background:#03070b}.fee{border-top:1px solid rgba(200,164,93,.18)}.row{display:grid;grid-template-columns:1.5fr .7fr 1.5fr;padding:28px 0;border-bottom:1px solid #ffffff0e;align-items:center}.rate{font:26px Georgia,serif;color:#e0c37b}.desc{color:var(--muted);font-size:12px}.promise{margin-top:50px;border:1px solid rgba(200,164,93,.2);padding:30px}.promise strong{font:22px Georgia,serif}.promise p{color:var(--muted);font-size:12px}
+.cta{text-align:center;background:radial-gradient(ellipse at center top,rgba(200,164,93,.13),transparent 45%),#081521}.form{max-width:600px;margin:45px auto;text-align:left}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field.full{grid-column:1/-1}label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#9da7ad}input{width:100%;height:54px;margin-top:8px;background:#ffffff05;border:1px solid #ffffff1f;color:white;padding:0 15px}.submit{width:100%;border:0;cursor:pointer}
+.disclaimer{background:#03070b;border-top:1px solid #ffffff0b;padding:45px 0}.disclaimer p{color:#626d75;font-size:10px;max-width:1100px}.footer{padding:30px 0;color:#59646c;font-size:10px;display:flex;justify-content:space-between}
+@media(max-width:800px){.links{display:none}.grid2{grid-template-columns:1fr;gap:55px}.cards{grid-template-columns:1fr}.row{grid-template-columns:1fr 90px;gap:10px}.desc{grid-column:1/-1}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.meta{gap:25px;flex-wrap:wrap}.footer{flex-direction:column;gap:15px}}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero-content,.segment{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="container nav"><div class="brand"><div class="mark">MC</div><span>Mohrmann Capital</span></div><div class="links"><a href="#strategie">Strategie</a><a href="#portfolio">Portfolio</a><a href="#konditionen">Konditionen</a><a href="#kontakt">Kontakt</a></div></div></nav>
+
+<header class="hero"><div class="container"><div class="hero-content">
+<div class="eyebrow">Mohrmann Capital · Private Investment Strategy</div>
+<h1>Kapital mit <span class="gold">Perspektive.</span></h1>
+<p>Eine chancenorientierte Strategie für Anleger, die unterschiedliche Renditequellen gezielt kombinieren.</p>
+<a class="btn" href="#kontakt">Exklusives Exposé anfordern</a>
+<div class="meta"><div><div class="value">10.000 €</div><div class="label">Mindestanlage</div></div><div><div class="value">33 %</div><div class="label">Historischer Backtest*</div></div><div><div class="value">0,50 %</div><div class="label">ab 100.000 € p.a.</div></div></div>
+</div></div></header>
+
+<section class="dark" id="strategie"><div class="container"><div class="eyebrow">Strategie & Performance</div><h2>Chancen erkennen.<br><span class="gold">Kapital allokieren.</span></h2><div class="grid2"><div><div class="stat">33%</div><div class="small">Durchschnittliche historische Backtest-Rendite</div><div class="note">* Historischer Backtest der zugrunde liegenden Strategie. Keine tatsächliche Wertentwicklung und keine Garantie oder Prognose zukünftiger Ergebnisse.</div></div><div class="copy"><div class="eyebrow">Investment Philosophy</div><h3>Nicht die Suche nach dem einen Markt. Die Suche nach der richtigen Kombination.</h3><p>MC kombiniert mehrere Renditequellen zu einem strukturierten Portfolio – im Fokus steht klare Kapitalallokation, nicht kurzfristige Spekulation.</p></div></div></div></section>
+
+<section id="portfolio"><div class="container"><div class="eyebrow">Strategische Asset Allocation</div><h2>Fünf Märkte.<br><span class="gold">Eine Strategie.</span></h2><div class="grid2">
+<div class="donut-wrap">
+  <svg class="donut-svg" id="donutSvg" viewBox="0 0 340 340" aria-hidden="true"></svg>
+  <div class="donut-center"><div class="val" id="donutVal">MC</div><div class="lbl" id="donutLbl"></div></div>
+</div>
+<div>
+<div class="alloc" data-index="0" tabindex="0" role="button" aria-label="Aktien 30 Prozent"><span>Aktien</span><b>30 %</b></div>
+<div class="alloc" data-index="1" tabindex="0" role="button" aria-label="Krypto-Assets 25 Prozent"><span>Krypto-Assets</span><b>25 %</b></div>
+<div class="alloc" data-index="2" tabindex="0" role="button" aria-label="Kredite 20 Prozent"><span>Kredite</span><b>20 %</b></div>
+<div class="alloc" data-index="3" tabindex="0" role="button" aria-label="CFD-Produkte 20 Prozent"><span>CFD-Produkte</span><b>20 %</b></div>
+<div class="alloc" data-index="4" tabindex="0" role="button" aria-label="Geldmarktfonds und Anleihen 5 Prozent"><span>Geldmarktfonds & Anleihen</span><b>5 %</b></div>
+</div>
+</div></div></section>
+
+<section class="dark"><div class="container"><div class="eyebrow">Why Mohrmann Capital</div><h2>Weniger Ablenkung.<br><span class="gold">Mehr Strategie.</span></h2><div class="cards"><div class="card"><small>01 / DIVERSIFIKATION</small><h3>Mehrere Renditequellen.</h3><p>Fünf Anlageklassen statt eines einzelnen Marktes.</p></div><div class="card"><small>02 / DISZIPLIN</small><h3>Strategie vor Emotion.</h3><p>Eine feste Allokation statt spontaner Entscheidungen.</p></div><div class="card"><small>03 / TRANSPARENZ</small><h3>Eine Gebühr. Keine Überraschungen.</h3><p>Keine Performance Fee, keine versteckten Kosten.</p></div></div></div></section>
+
+<section class="fees" id="konditionen"><div class="container"><div class="eyebrow">Private Capital</div><h2>Klare Konditionen.<br><span class="gold">Mit wachsendem Kapital attraktiver.</span></h2><p style="max-width:650px;color:#89949d">Die Verwaltungsgebühr sinkt mit wachsendem Depotwert.</p><div class="fee"><div class="row"><span>10.000 € – 24.999 €</span><span class="rate">4,00 %</span><span class="desc">Entry Tier</span></div><div class="row"><span>25.000 € – 49.999 €</span><span class="rate">3,00 %</span><span class="desc">Growth Tier</span></div><div class="row"><span>50.000 € – 99.999 €</span><span class="rate">2,00 %</span><span class="desc">Advanced Tier</span></div><div class="row"><span>ab 100.000 €</span><span class="rate">0,50 %</span><span class="desc">PRIVATE TIER</span></div></div><div class="promise"><strong>Eine Gebühr. Keine Performance Fee.</strong><p>Die genannte Verwaltungsgebühr ist die einzige Gebühr, jährlich auf den aktuellen Depotwert. Keine Performance Fee, keine weiteren Kosten.</p></div></div></section>
+
+<section class="cta" id="kontakt"><div class="container"><div class="eyebrow">Private Investors</div><h2>Kapital verdient<br><span class="gold">eine Strategie.</span></h2><p style="color:#89949d">Erhalten Sie das vollständige Exposé mit Strategie, Allokation und Risiken.</p><div class="form"><div class="formgrid"><div><label>Name</label><input placeholder="Ihr vollständiger Name"></div><div><label>E-Mail-Adresse</label><input placeholder="name@beispiel.de"></div><div class="field full"><label>Telefonnummer</label><input placeholder="+49 ..."></div></div><button class="btn submit" style="margin-top:22px">Exklusives Exposé anfordern</button></div></div></section>
+
+<div class="disclaimer"><div class="container"><p><strong>Risikohinweis:</strong> Die dargestellte durchschnittliche historische Backtest-Rendite von 33 % basiert auf einer Simulation anhand historischer Daten und Annahmen. Ein Backtest stellt keine tatsächliche Wertentwicklung dar. Vergangene oder simulierte Wertentwicklungen sind kein verlässlicher Indikator für zukünftige Ergebnisse. Investments können erheblichen Wertschwankungen unterliegen und zu Verlusten bis hin zum vollständigen Verlust des eingesetzten Kapitals führen. Insbesondere Krypto-Assets und CFD-Produkte sind mit erheblichen Risiken verbunden. Die Inhalte dienen ausschließlich allgemeinen Informationszwecken und stellen keine individuelle Anlageberatung oder Anlageempfehlung dar.</p></div></div>
+
+<div class="container footer"><span>© 2026 Mohrmann Capital</span><span>Impressum · Datenschutz · Risikohinweise</span></div>
+
+<script>
+(function(){
+  // ---- Tastatur-Fokus nur bei Tab-Navigation anzeigen (kein Ring bei Tap/Klick) ----
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Tab') document.body.classList.add('user-tabbing');
+  });
+  document.addEventListener('mousedown', function(){
+    document.body.classList.remove('user-tabbing');
+  });
+  document.addEventListener('touchstart', function(){
+    document.body.classList.remove('user-tabbing');
+  }, { passive: true });
+})();
+
+(function(){
+  // ---- Interaktives Donut-Chart ----
+  var data = [
+    {label:'Aktien', pct:30, color:'#e0c37b'},
+    {label:'Krypto-Assets', pct:25, color:'#96743b'},
+    {label:'Kredite', pct:20, color:'#536674'},
+    {label:'CFD-Produkte', pct:20, color:'#334452'},
+    {label:'Geldmarktfonds & Anleihen', pct:5, color:'#a5adb2'}
+  ];
+  var svgNS = 'http://www.w3.org/2000/svg';
+  var cx = 170, cy = 170, rOuter = 150, rInner = 90, explode = 14;
+  var svg = document.getElementById('donutSvg');
+
+  function polar(r, angleDeg){
+    var a = (angleDeg - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+  }
+  function wedgePath(startA, endA){
+    var large = (endA - startA) > 180 ? 1 : 0;
+    var p1 = polar(rOuter, endA), p2 = polar(rOuter, startA);
+    var p3 = polar(rInner, startA), p4 = polar(rInner, endA);
+    return 'M ' + p1.x + ' ' + p1.y +
+      ' A ' + rOuter + ' ' + rOuter + ' 0 ' + large + ' 0 ' + p2.x + ' ' + p2.y +
+      ' L ' + p3.x + ' ' + p3.y +
+      ' A ' + rInner + ' ' + rInner + ' 0 ' + large + ' 1 ' + p4.x + ' ' + p4.y + ' Z';
+  }
+
+  var cum = 0, segEls = [];
+  data.forEach(function(d, i){
+    var startA = cum / 100 * 360;
+    cum += d.pct;
+    var endA = cum / 100 * 360;
+    var mid = (startA + endA) / 2;
+    var dir = polar(1, mid);
+    var ox = (dir.x - cx) * explode, oy = (dir.y - cy) * explode;
+
+    var path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', wedgePath(startA, endA));
+    path.setAttribute('fill', d.color);
+    path.setAttribute('tabindex', '0');
+    path.setAttribute('role', 'button');
+    path.setAttribute('aria-label', d.label + ' ' + d.pct + ' Prozent');
+    path.classList.add('segment');
+    path.dataset.ox = ox.toFixed(2);
+    path.dataset.oy = oy.toFixed(2);
+    svg.appendChild(path);
+    segEls.push(path);
+  });
+
+  var centerVal = document.getElementById('donutVal');
+  var centerLbl = document.getElementById('donutLbl');
+  var allocRows = document.querySelectorAll('.alloc');
+  var activeIndex = null;
+
+  function setActive(i){
+    activeIndex = (activeIndex === i) ? null : i;
+    segEls.forEach(function(el, idx){
+      if(activeIndex === idx){
+        el.style.transform = 'translate(' + el.dataset.ox + 'px,' + el.dataset.oy + 'px)';
+        el.style.filter = 'brightness(1.12)';
+      } else {
+        el.style.transform = '';
+        el.style.filter = (activeIndex === null) ? '' : 'brightness(.5)';
+      }
+    });
+    allocRows.forEach(function(row){
+      row.classList.toggle('active', Number(row.dataset.index) === activeIndex);
+    });
+    if(activeIndex === null){
+      centerVal.textContent = 'MC';
+      centerLbl.textContent = '';
+    } else {
+      centerVal.textContent = data[activeIndex].pct + '%';
+      centerLbl.textContent = data[activeIndex].label;
+    }
+  }
+
+  segEls.forEach(function(el, i){
+    el.addEventListener('click', function(){ setActive(i); });
+    el.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setActive(i); }
+    });
+  });
+  allocRows.forEach(function(row){
+    var i = Number(row.dataset.index);
+    row.addEventListener('click', function(){ setActive(i); });
+    row.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setActive(i); }
+    });
+  });
+
+  // ---- Parallax-Hintergrund beim Scrollen/Swipen ----
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    var hero = document.querySelector('.hero');
+    var ticking = false;
+    function update(){
+      var y = window.scrollY || window.pageYOffset;
+      hero.style.setProperty('--pY', (y * 0.18).toFixed(1) + 'px');
+      hero.style.setProperty('--pY2', (y * 0.32).toFixed(1) + 'px');
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  }
+})();
+</script>
+</body></html>
